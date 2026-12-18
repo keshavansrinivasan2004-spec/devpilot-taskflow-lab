@@ -16,6 +16,9 @@ class TaskStore:
         return list(self._items)
 
     def paginate(self, page: int, page_size: int) -> list[TaskItem]:
-        # Intentional off-by-one bug (0-based instead of 1-based) to test DevPilot bugfixing
-        start = page * page_size
+        if page < 1 or page_size < 1:
+            raise ValueError("Page and page_size must be greater than or equal to 1")
+        
+        # Corrected for 1-based indexing
+        start = (page - 1) * page_size
         return self._items[start : start + page_size]
